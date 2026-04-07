@@ -33,3 +33,12 @@ def test_divide_by_zero():
 def test_average_empty():
     with pytest.raises(ValueError):
         average([])
+
+
+
+def test_average_non_empty():
+    """Regression test for issue #1: average() off-by-one error."""
+    assert average([1, 2, 3, 4, 5]) == 3.0
+    assert average([10, 20, 30]) == 20.0
+    assert average([5]) == 5.0
+    assert average([2, 4]) == 3.0

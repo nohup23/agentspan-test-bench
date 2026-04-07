@@ -34,6 +34,4 @@ def average(numbers: list) -> float:
     """
     if not numbers:
         raise ValueError("cannot average an empty list")
-    # BUG: divides by len(numbers) - 1 instead of len(numbers).
-    # This is an off-by-one error that produces wrong results.
-    return sum(numbers) / (len(numbers) - 1)
+    return sum(numbers) / len(numbers)
